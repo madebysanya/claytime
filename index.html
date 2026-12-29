@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+ <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GWFN6GN545"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-GWFN6GN545');
+</script>
+  
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clay Log: share your pottery session</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231F1A17'/><path transform='translate(-2 0)' d='M16 16A2 2 0 0 1 20 16A3 3 0 0 1 14 16A4 4 0 0 1 22 16A5 5 0 0 1 12 16A6 6 0 0 1 24 16A7 7 0 0 1 10 16A8 8 0 0 1 26 16' fill='none' stroke='%238FB3A3' stroke-width='2.2' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #F1EEE9; --ink: #1F1A17; --muted: #74695F; --line: #D8D1C7; --field: #FFFFFF; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #171310; --ink: #F3EFE8; --muted: #A89F94; --line: #3A322C; --field: #211B17; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 "Bricolage Grotesque", system-ui, sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; padding: 40px 24px; display: grid; grid-template-columns: 380px 1fr; gap: 48px; align-items: start; }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+  h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 .25rem; }
+  .sub { color: var(--muted); margin: 0 0 1.5rem; }
+  form { display: grid; gap: 14px; }
+  fieldset { border: 0; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+  legend { font-weight: 600; margin-bottom: 8px; }
+  label { display: grid; gap: 4px; font-size: .85rem; color: var(--muted); }
+  input { font: inherit; color: var(--ink); background: var(--field); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; width: 100%; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .preview { position: sticky; top: 24px; display: grid; gap: 14px; justify-items: center; }
+  canvas { width: 100%; max-width: 480px; height: auto; border-radius: 10px; box-shadow: 0 20px 50px -20px rgba(0,0,0,.45); }
+  .actions { display: flex; gap: 10px; }
+  button { font: inherit; border-radius: 999px; padding: 10px 20px; cursor: pointer; border: 1px solid var(--line); background: transparent; color: var(--ink); }
+  #share { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h1>Clay Log</h1>
+    <p class="sub">Log your session and get a card to share on social media.</p>
+
+    <form id="form">
+      <label>Session name <input id="title" value="My Saturday evening throwing session" maxlength="40"></label>
+      <div class="two">
+        <label>Date <input id="date" type="date"></label>
+        <label>Clay body <input id="clay" value="Speckled stoneware" maxlength="28"></label>
+      </div>
+      <div class="two">
+        <label>Clay used (lbs) <input id="lbs" type="number" min="0" step="0.1" value="3.5"></label>
+        <label>Best piece <input id="best" value="Tall cylinder" maxlength="24"></label>
+      </div>
+      <div class="two">
+        <label>Pieces made <input id="made" type="number" min="0" value="9"></label>
+        <label>Pieces kept <input id="kept" type="number" min="0" value="6"></label>
+      </div>
+
+      <fieldset>
+        <legend>Minutes spent on each stage</legend>
+        <label>Wedging <input data-stage="Wedging" type="number" min="0" value="12"></label>
+        <label>Centering <input data-stage="Centering" type="number" min="0" value="22"></label>
+        <label>Throwing <input data-stage="Throwing" type="number" min="0" value="64"></label>
+        <label>Trimming <input data-stage="Trimming" type="number" min="0" value="25"></label>
+        <label>Carving <input data-stage="Carving" type="number" min="0" value="0"></label>
+        <label>Glazing <input data-stage="Glazing" type="number" min="0" value="11"></label>
+      </fieldset>
+
+      <label>Photo of the session (optional) <input id="photo" type="file" accept="image/*"></label>
+    </form>
+  </section>
+
+  <section class="preview">
+    <canvas id="card" width="1080" height="1350" aria-label="Shareable session card preview"></canvas>
+    <div class="actions">
+      <button id="share">Share your Claytime</button>
+      <button id="download">Download PNG</button>
+    </div>
+
+    <aside class="shop">
+      <p>Enjoying Claytime?</p>
+      <div class="shop-links">
+        <a href="https://ko-fi.com/claytime" target="_blank" rel="noopener">Buy me a coffee</a>
+      </div>
+      <small>Claytime is free. Tips help keep it running.</small>
+    </aside>
+
+  </section>
+</main>
+
+<script>
+  const W = 1080, H = 1350, TOP = 780, PAD = 64;
+  const FONT = '"Bricolage Grotesque", system-ui, sans-serif';
+  const C = { panel: "#1F1A17", top: "#2B2420", text: "#F3EFE8", muted: "#A89F94" };
+  const STAGE_COLORS = { Wedging: "#C9A27E", Centering: "#8FB3A3", Throwing: "#5B8DD6",
+                         Trimming: "#D9B44A", Carving: "#C26A4E", Glazing: "#E6E1D6" };
+
+  const $ = id => document.getElementById(id);
+  const canvas = $("card"), ctx = canvas.getContext("2d");
+  let photo = null;
+  $("date").valueAsDate = new Date();
+
+  // ---------- Read the form ----------
+  function readForm() {
+    const stages = [...document.querySelectorAll("[data-stage]")]
+      .map(i => ({ name: i.dataset.stage, min: Math.max(0, +i.value || 0) }))
+      .filter(s => s.min > 0);
+    return {
+      title: $("title").value || "Pottery session",
+      date: $("date").value ? new Date($("date").value + "T00:00").toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "short", year: "numeric" }) : "",
+      clay: $("clay").value, lbs: +$("lbs").value || 0, best: $("best").value || "–",
+      made: +$("made").value || 0, kept: +$("kept").value || 0,
+      stages, total: stages.reduce((a, s) => a + s.min, 0),
+      centering: stages.find(s => s.name === "Centering")?.min || 0,
+    };
+  }
+
+  const duration = m => m >= 60 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${m} min`;
+
+  // ---------- The "route": a wheel spiral, coloured by time spent in each stage ----------
+  function drawSpiral(cx, cy, maxR, width, stages, total) {
+    if (!total) return;
+    const TURNS = 5;
+    const point = t => {
+      const r = maxR * (0.08 + 0.92 * t), a = t * TURNS * Math.PI * 2 - Math.PI / 2;
+      return [cx + Math.cos(a) * r, cy + Math.sin(a) * r];
+    };
+    ctx.lineWidth = width; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    let start = 0;
+    stages.forEach(s => {
+      const end = start + s.min / total;
+      ctx.strokeStyle = STAGE_COLORS[s.name];
+      ctx.beginPath();
+      for (let t = start; t <= end; t += 1 / 1500) ctx.lineTo(...point(t));
+      ctx.lineTo(...point(end));
+      ctx.stroke();
+      start = end;
+    });
+  }
+
+  function drawCover(img, x, y, w, h) {
+    const s = Math.max(w / img.width, h / img.height), dw = img.width * s, dh = img.height * s;
+    ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+    ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+    ctx.restore();
+  }
+
+  function fitText(text, maxW, size, weight) {
+    let s = size;
+    do { ctx.font = `${weight} ${s}px ${FONT}`; } while (ctx.measureText(text).width > maxW && --s > 20);
+  }
+
+  // ---------- Draw the card ----------
+  function draw() {
+    const d = readForm();
+    ctx.clearRect(0, 0, W, H);
+
+    // Top: photo with a small spiral badge, or a big spiral on its own
+    ctx.fillStyle = C.top; ctx.fillRect(0, 0, W, TOP);
+    /*if (photo) {
+      drawCover(photo, 0, 0, W, TOP);
+      ctx.fillStyle = "rgba(31,26,23,.78)";
+      ctx.beginPath(); ctx.arc(W - 170, TOP - 170, 132, 0, Math.PI * 2); ctx.fill();
+      drawSpiral(W - 170, TOP - 170, 104, 7, d.stages, d.total);
+    } else {
+      drawSpiral(W / 2, TOP / 2 + 10, 310, 20, d.stages, d.total);
+    }*/
+       if (photo) {
+      const half = W / 2;
+      drawCover(photo, 0, 0, half, TOP);                                          // photo fills the left half
+      drawSpiral(half + half / 2, TOP / 2, half / 2 - 40, 14, d.stages, d.total); // spiral fills the right half
+    } else {
+      drawSpiral(W / 2, TOP / 2 + 10, 310, 20, d.stages, d.total);
+    }
+
+    // Bottom panel
+    ctx.fillStyle = C.panel; ctx.fillRect(0, TOP, W, H - TOP);
+    ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = C.text;
+    fitText(d.title, W - PAD * 2, 56, 700);
+    ctx.fillText(d.title, PAD, TOP + 92);
+    ctx.fillStyle = C.muted; ctx.font = `400 28px ${FONT}`;
+    ctx.fillText([d.date, d.clay].filter(Boolean).join(", "), PAD, TOP + 136);
+
+    // Stats grid: 3 columns × 2 rows
+    const colW = (W - PAD * 2) / 3;
+    const survival = d.made ? Math.round((d.kept / d.made) * 100) + "%" : "–";
+    const stats = [
+      ["Time", duration(d.total)], ["Clay thrown", `${d.lbs} lbs`], ["Pieces kept", `${d.kept} of ${d.made}`],
+      ["Survival", survival], ["Centering", duration(d.centering)], ["Best piece", d.best],
+    ];
+    stats.forEach(([label, value], i) => {
+      const x = PAD + (i % 3) * colW, y = TOP + 210 + Math.floor(i / 3) * 132;
+      ctx.fillStyle = C.muted; ctx.font = `400 26px ${FONT}`;
+      ctx.fillText(label, x, y);
+      ctx.fillStyle = C.text; fitText(value, colW - 24, 58, 700);
+      ctx.fillText(value, x, y + 62);
+    });
+
+    // Stage bar + legend
+    const barY = TOP + 470, barW = W - PAD * 2;
+    let x = PAD;
+    d.stages.forEach(s => {
+      const w = (s.min / d.total) * barW;
+      ctx.fillStyle = STAGE_COLORS[s.name];
+      ctx.fillRect(x, barY, Math.max(w - 4, 2), 14);
+      x += w;
+    });
+    let lx = PAD;
+    ctx.font = `400 24px ${FONT}`;
+    d.stages.forEach(s => {
+      const label = `${s.name} ${s.min}m`, w = ctx.measureText(label).width;
+      if (lx + w + 26 > W - PAD) return;           // skip if it would overflow the card
+      ctx.fillStyle = STAGE_COLORS[s.name];
+      ctx.beginPath(); ctx.arc(lx + 7, barY + 50, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = C.muted; ctx.fillText(label, lx + 22, barY + 59);
+      lx += w + 50;
+    });
+
+// Watermark (top-right corner of the card)
+    ctx.textAlign = "right";
+    ctx.fillStyle = "rgba(243, 239, 232, 0.75)";
+    ctx.font = `600 26px ${FONT}`;
+    ctx.fillText("Made on Claytime", W - 40, 60);
+    ctx.fillStyle = "rgba(243, 239, 232, 0.55)";
+    ctx.font = `400 22px ${FONT}`;
+    ctx.fillText("claytime.art", W - 40, 92);
+    ctx.textAlign = "left";   // reset so nothing else on the card shifts
+  
+
+  }
+
+
+
+  // ---------- Export ----------
+  const fileName = () => `clay-log-${$("date").value || "session"}.png`;
+  const toBlob = () => new Promise(r => canvas.toBlob(r, "image/png"));
+
+  function download(blob) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = fileName(); a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+  $("download").onclick = async () => download(await toBlob());
+  $("share").onclick = async () => {
+    const blob = await toBlob();
+    const file = new File([blob], fileName(), { type: "image/png" });
+    if (navigator.canShare?.({ files: [file] })) {
+      try { await navigator.share({ files: [file], title: $("title").value }); } catch (e) { /* cancelled */ }
+    } else download(blob);                          // desktop browsers without share sheet
+  };
+
+  // ---------- Wire up ----------
+  $("photo").onchange = e => {
+    const f = e.target.files[0];
+    if (!f) { photo = null; return draw(); }
+    const img = new Image();
+    img.onload = () => { photo = img; draw(); };
+    img.src = URL.createObjectURL(f);
+  };
+  $("form").addEventListener("input", draw);
+  document.fonts.load(`700 56px "Bricolage Grotesque"`).then(draw, draw);
+  draw()
+
+
+  ;
+</script>
+</body>
+</html>
