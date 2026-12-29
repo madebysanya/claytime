@@ -27,33 +27,35 @@
   body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.4 "Bricolage Grotesque", system-ui, sans-serif; }
 
   /* One screen: form on the left, card on the right, both fit the window height */
-  main { max-width: 1240px; min-height: 100vh; margin: 0 auto; padding: 24px 32px; display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; }
-  .left { display: grid; gap: 20px; max-width: 700px; }
+  main { max-width: 1240px; min-height: 100vh; margin: 0 auto; padding: 32px 40px; display: grid; grid-template-columns: 1fr auto; gap: 72px; align-items: center; }
+  .left { display: grid; gap: 28px; max-width: 680px; }
 
-  header { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
-  h1 { font-size: 30px; line-height: 1; font-weight: 700; letter-spacing: -0.03em; margin: 0; }
+  header { display: grid; gap: 8px; }
+  h1 { font-size: 40px; line-height: 1; font-weight: 700; letter-spacing: -0.03em; margin: 0; }
   .sub { color: var(--muted); margin: 0; }
 
   /* Notebook-style tabs sitting on top of the form */
   .tabs { display: flex; gap: 4px; }
-  .tab { font: 600 14px "Bricolage Grotesque", system-ui, sans-serif; padding: 8px 14px; border: 1.5px solid transparent; border-bottom: 0; border-radius: 6px 6px 0 0; background: none; color: var(--muted); cursor: pointer; }
-  .tab.active { background: var(--paper); color: var(--ink); border-color: var(--ink); position: relative; top: 1.5px; }
+  .tab { font: 600 14px "Bricolage Grotesque", system-ui, sans-serif; padding: 9px 16px; border: 1px solid transparent; border-bottom: 0; border-radius: 6px 6px 0 0; background: none; color: var(--muted); cursor: pointer; }
+  .tab.active { background: var(--paper); color: var(--ink); border-color: var(--line); position: relative; top: 1px; }
 
-  form { background: var(--paper); border: 1.5px solid var(--ink); border-radius: 0 6px 6px 6px; padding: 20px 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
-  .details { display: grid; gap: 14px; align-content: start; }
-  label { display: grid; gap: 1px; font-size: 13px; color: var(--muted); }
+  form { background: var(--paper); border: 1px solid var(--line); border-radius: 0 8px 8px 8px; padding: 28px 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }
+  .details { display: grid; gap: 22px; align-content: start; }
+  label { display: grid; gap: 2px; font-size: 13px; color: var(--muted); }
   input { font: 16px "Bricolage Grotesque", system-ui, sans-serif; color: var(--ink); background: transparent; border: 0; border-bottom: 1.5px solid var(--line); border-radius: 0; padding: 4px 0 5px; width: 100%; }
   input:focus { outline: none; border-bottom-color: var(--clay); }
   input[type="file"] { border: 0; font-size: 13px; padding: 4px 0; }
-  .two { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; }
+  .two { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 20px; }
 
   /* Stage minutes, laid out like a ledger */
   fieldset { border: 0; padding: 0; margin: 0; }
   fieldset[hidden] { display: none; }
-  legend { font-size: 13px; font-weight: 600; color: var(--ink); padding: 0; margin-bottom: 4px; }
-  .stage { grid-template-columns: 10px 1fr 44px auto; align-items: center; gap: 10px; padding: 5px 0; border-bottom: 1px dashed var(--line); font-size: 15px; color: var(--ink); }
-  .stage i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
-  .stage input { border: 0; text-align: right; padding: 0; font-variant-numeric: tabular-nums; -moz-appearance: textfield; }
+  legend { font-size: 13px; font-weight: 600; color: var(--ink); padding: 0; margin-bottom: 8px; }
+  .stage { grid-template-columns: 9px 1fr 64px auto; align-items: center; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--ink); }
+  .stage i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+  .stage input { border: 1px solid var(--line); border-radius: 6px; background: var(--bg); text-align: right; padding: 3px 8px; font-variant-numeric: tabular-nums; -moz-appearance: textfield; }
+  .stage input:hover { border-color: var(--muted); }
+  .stage input:focus { border-color: var(--clay); }
   .stage input::-webkit-inner-spin-button, .stage input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
   .stage small { font-size: 13px; color: var(--muted); }
 
@@ -63,8 +65,8 @@
   .meta .credit:hover { color: var(--ink); }
 
   /* Card is sized by the window height so it never needs scrolling */
-  .preview { display: grid; gap: 12px; justify-items: center; }
-  canvas { height: calc(100vh - 116px); max-height: 760px; min-height: 420px; width: auto; aspect-ratio: 1080 / 1350; display: block; border: 1.5px solid var(--ink); border-radius: 4px; }
+  .preview { display: grid; gap: 16px; justify-items: center; }
+  canvas { height: calc(100vh - 140px); max-height: 720px; min-height: 420px; width: auto; aspect-ratio: 1080 / 1350; display: block; border-radius: 8px; }
   .actions { display: flex; gap: 10px; }
   button { font: 600 14px "Bricolage Grotesque", system-ui, sans-serif; border-radius: 4px; padding: 10px 18px; cursor: pointer; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); }
   button:hover { background: var(--ink); color: var(--bg); }
