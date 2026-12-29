@@ -19,138 +19,138 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231F1A17'/><path transform='translate(-2 0)' d='M16 16A2 2 0 0 1 20 16A3 3 0 0 1 14 16A4 4 0 0 1 22 16A5 5 0 0 1 12 16A6 6 0 0 1 24 16A7 7 0 0 1 10 16A8 8 0 0 1 26 16' fill='none' stroke='%238FB3A3' stroke-width='2.2' stroke-linecap='round'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&display=swap" rel="stylesheet">
 <style>
-  :root { --bg: #F2EDE4; --paper: #FBF8F2; --ink: #231D19; --muted: #7A6E63; --line: #CFC5B7; --clay: #B85F43; }
+  :root { --bg: #F2EDE4; --paper: #FBF8F2; --ink: #231D19; --muted: #7A6E63; --line: #D6CCBF; --clay: #B85F43; }
   @media (prefers-color-scheme: dark) { :root { --bg: #16120F; --paper: #1E1915; --ink: #EFE9DF; --muted: #9C9286; --line: #3A322B; --clay: #D97A5C; } }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 "Bricolage Grotesque", system-ui, sans-serif; }
-  .kicker, label, legend, .tab, button, .caption, .shop, .credit { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.4 "Bricolage Grotesque", system-ui, sans-serif; }
 
-  main { max-width: 1080px; margin: 0 auto; padding: 56px 28px 32px; display: grid; grid-template-columns: 400px 1fr; gap: 64px; align-items: start; }
-  @media (max-width: 860px) { main { grid-template-columns: 1fr; gap: 40px; padding-top: 32px; } .preview { position: static; } }
+  /* One screen: form on the left, card on the right, both fit the window height */
+  main { max-width: 1240px; min-height: 100vh; margin: 0 auto; padding: 24px 32px; display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; }
+  .left { display: grid; gap: 20px; max-width: 700px; }
 
-  .kicker { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--clay); margin: 0 0 10px; }
-  h1 { font-size: 44px; line-height: 1; font-weight: 700; letter-spacing: -0.03em; margin: 0 0 12px; }
-  .sub { color: var(--muted); margin: 0 0 28px; max-width: 34ch; }
+  header { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  h1 { font-size: 30px; line-height: 1; font-weight: 700; letter-spacing: -0.03em; margin: 0; }
+  .sub { color: var(--muted); margin: 0; }
 
   /* Notebook-style tabs sitting on top of the form */
   .tabs { display: flex; gap: 4px; }
-  .tab { font-size: 13px; padding: 9px 14px; border: 1.5px solid transparent; border-bottom: 0; border-radius: 6px 6px 0 0; background: none; color: var(--muted); cursor: pointer; }
+  .tab { font: 600 14px "Bricolage Grotesque", system-ui, sans-serif; padding: 8px 14px; border: 1.5px solid transparent; border-bottom: 0; border-radius: 6px 6px 0 0; background: none; color: var(--muted); cursor: pointer; }
   .tab.active { background: var(--paper); color: var(--ink); border-color: var(--ink); position: relative; top: 1.5px; }
 
-  form { background: var(--paper); border: 1.5px solid var(--ink); border-radius: 0 6px 6px 6px; padding: 22px 20px 24px; display: grid; gap: 18px; }
-  label { display: grid; gap: 2px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-  input { font: 16px "Bricolage Grotesque", system-ui, sans-serif; color: var(--ink); background: transparent; border: 0; border-bottom: 1.5px solid var(--line); border-radius: 0; padding: 6px 0; width: 100%; }
+  form { background: var(--paper); border: 1.5px solid var(--ink); border-radius: 0 6px 6px 6px; padding: 20px 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .details { display: grid; gap: 14px; align-content: start; }
+  label { display: grid; gap: 1px; font-size: 13px; color: var(--muted); }
+  input { font: 16px "Bricolage Grotesque", system-ui, sans-serif; color: var(--ink); background: transparent; border: 0; border-bottom: 1.5px solid var(--line); border-radius: 0; padding: 4px 0 5px; width: 100%; }
   input:focus { outline: none; border-bottom-color: var(--clay); }
   input[type="file"] { border: 0; font-size: 13px; padding: 4px 0; }
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .two { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; }
 
   /* Stage minutes, laid out like a ledger */
-  fieldset { border: 0; padding: 0; margin: 4px 0 0; }
+  fieldset { border: 0; padding: 0; margin: 0; }
   fieldset[hidden] { display: none; }
-  legend { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; color: var(--ink); padding: 0; margin-bottom: 4px; }
-  .stage { grid-template-columns: 10px 1fr 52px auto; align-items: center; gap: 10px; padding: 4px 0; border-bottom: 1px dashed var(--line); font: 15px "Bricolage Grotesque", system-ui, sans-serif; text-transform: none; letter-spacing: 0; color: var(--ink); }
+  legend { font-size: 13px; font-weight: 600; color: var(--ink); padding: 0; margin-bottom: 4px; }
+  .stage { grid-template-columns: 10px 1fr 44px auto; align-items: center; gap: 10px; padding: 5px 0; border-bottom: 1px dashed var(--line); font-size: 15px; color: var(--ink); }
   .stage i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
-  .stage input { border: 0; text-align: right; padding: 2px 0; font: 15px "IBM Plex Mono", ui-monospace, monospace; -moz-appearance: textfield; }
+  .stage input { border: 0; text-align: right; padding: 0; font-variant-numeric: tabular-nums; -moz-appearance: textfield; }
   .stage input::-webkit-inner-spin-button, .stage input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-  .stage small { font: 12px "IBM Plex Mono", ui-monospace, monospace; color: var(--muted); }
+  .stage small { font-size: 13px; color: var(--muted); }
 
-  .preview { position: sticky; top: 32px; display: grid; gap: 16px; justify-items: start; }
-  canvas { width: 100%; max-width: 460px; height: auto; display: block; border: 1.5px solid var(--ink); border-radius: 4px; }
-  .caption { font-size: 11px; color: var(--muted); margin: -8px 0 0; }
-  .actions { display: flex; gap: 10px; flex-wrap: wrap; }
-  button { font-size: 13px; border-radius: 4px; padding: 11px 18px; cursor: pointer; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); }
+  .meta { font-size: 13px; color: var(--muted); margin: 0; }
+  .meta a { color: var(--clay); text-underline-offset: 2px; }
+  .meta .credit { color: inherit; }
+  .meta .credit:hover { color: var(--ink); }
+
+  /* Card is sized by the window height so it never needs scrolling */
+  .preview { display: grid; gap: 12px; justify-items: center; }
+  canvas { height: calc(100vh - 116px); max-height: 760px; min-height: 420px; width: auto; aspect-ratio: 1080 / 1350; display: block; border: 1.5px solid var(--ink); border-radius: 4px; }
+  .actions { display: flex; gap: 10px; }
+  button { font: 600 14px "Bricolage Grotesque", system-ui, sans-serif; border-radius: 4px; padding: 10px 18px; cursor: pointer; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); }
   button:hover { background: var(--ink); color: var(--bg); }
   #share { background: var(--clay); border-color: var(--clay); color: #fff; }
   #share:hover { filter: brightness(.92); }
   :focus-visible { outline: 2px solid var(--clay); outline-offset: 2px; }
 
-  .shop { font-size: 12px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 14px; width: 100%; max-width: 460px; }
-  .shop p { margin: 0 0 4px; color: var(--ink); }
-  .shop a { color: var(--clay); }
-  .shop small { display: block; margin-top: 4px; font-size: 11px; }
-
-  .credit { max-width: 1080px; margin: 0 auto; padding: 0 28px 40px; font-size: 11px; color: var(--muted); }
-  .credit a { color: inherit; text-underline-offset: 2px; }
-  .credit a:hover { color: var(--ink); }
+  @media (max-width: 960px) {
+    main { grid-template-columns: 1fr; padding: 24px 20px; gap: 32px; }
+    form { grid-template-columns: 1fr; gap: 24px; }
+    canvas { height: auto; min-height: 0; width: 100%; max-width: 460px; }
+  }
 </style>
 </head>
 <body>
 <main>
-  <section>
-    <p class="kicker">Claytime / studio log</p>
-    <h1>Clay Log</h1>
-    <p class="sub">Log your session and get a card to share on social media.</p>
+  <section class="left">
+    <header>
+      <h1>Clay Log</h1>
+      <p class="sub">Log your session and get a card to share on social media.</p>
+    </header>
 
-    <div class="tabs">
-      <button type="button" class="tab active" data-mode="wheel">Wheel throwing</button>
-      <button type="button" class="tab" data-mode="hand">Handbuilding</button>
+    <div>
+      <div class="tabs">
+        <button type="button" class="tab active" data-mode="wheel">Wheel throwing</button>
+        <button type="button" class="tab" data-mode="hand">Handbuilding</button>
+      </div>
+
+      <form id="form">
+        <div class="details">
+          <label>Session name <input id="title" value="My Saturday evening throwing session" maxlength="40"></label>
+          <div class="two">
+            <label>Date <input id="date" type="date"></label>
+            <label>Clay body <input id="clay" value="Speckled stoneware" maxlength="28"></label>
+          </div>
+          <div class="two">
+            <label>Clay used (lbs) <input id="lbs" type="number" min="0" step="0.1" value="3.5"></label>
+            <label>Best piece <input id="best" value="Tall cylinder" maxlength="24"></label>
+          </div>
+          <div class="two">
+            <label>Pieces made <input id="made" type="number" min="0" value="9"></label>
+            <label>Pieces kept <input id="kept" type="number" min="0" value="6"></label>
+          </div>
+          <label>Photo of the session (optional) <input id="photo" type="file" accept="image/*"></label>
+        </div>
+
+        <div>
+          <fieldset data-mode="wheel">
+            <legend>Minutes spent on each stage</legend>
+            <label class="stage"><i></i><span>Wedging</span><input data-stage="Wedging" type="number" min="0" value="12"><small>min</small></label>
+            <label class="stage"><i></i><span>Centering</span><input data-stage="Centering" type="number" min="0" value="22"><small>min</small></label>
+            <label class="stage"><i></i><span>Trimming</span><input data-stage="Trimming" type="number" min="0" value="25"><small>min</small></label>
+            <label class="stage"><i></i><span>Throwing</span><input data-stage="Throwing" type="number" min="0" value="64"><small>min</small></label>
+            <label class="stage"><i></i><span>Carving</span><input data-stage="Carving" type="number" min="0" value="0"><small>min</small></label>
+            <label class="stage"><i></i><span>Glazing</span><input data-stage="Glazing" type="number" min="0" value="11"><small>min</small></label>
+            <label class="stage"><i></i><span>Misc</span><input data-stage="Misc" type="number" min="0" value="0"><small>min</small></label>
+          </fieldset>
+
+          <fieldset data-mode="hand" hidden>
+            <legend>Minutes spent on each stage</legend>
+            <label class="stage"><i></i><span>Wedging</span><input data-stage="Wedging" type="number" min="0" value="10"><small>min</small></label>
+            <label class="stage"><i></i><span>Rolling/Pressing</span><input data-stage="Rolling/Pressing" type="number" min="0" value="20"><small>min</small></label>
+            <label class="stage"><i></i><span>Score and Slip</span><input data-stage="Score and Slip" type="number" min="0" value="35"><small>min</small></label>
+            <label class="stage"><i></i><span>Finishing</span><input data-stage="Finishing" type="number" min="0" value="25"><small>min</small></label>
+            <label class="stage"><i></i><span>Carving</span><input data-stage="Carving" type="number" min="0" value="15"><small>min</small></label>
+            <label class="stage"><i></i><span>Glazing</span><input data-stage="Glazing" type="number" min="0" value="10"><small>min</small></label>
+            <label class="stage"><i></i><span>Misc</span><input data-stage="Misc" type="number" min="0" value="0"><small>min</small></label>
+          </fieldset>
+        </div>
+      </form>
     </div>
 
-    <form id="form">
-      <label>Session name <input id="title" value="My Saturday evening throwing session" maxlength="40"></label>
-      <div class="two">
-        <label>Date <input id="date" type="date"></label>
-        <label>Clay body <input id="clay" value="Speckled stoneware" maxlength="28"></label>
-      </div>
-      <div class="two">
-        <label>Clay used (lbs) <input id="lbs" type="number" min="0" step="0.1" value="3.5"></label>
-        <label>Best piece <input id="best" value="Tall cylinder" maxlength="24"></label>
-      </div>
-      <div class="two">
-        <label>Pieces made <input id="made" type="number" min="0" value="9"></label>
-        <label>Pieces kept <input id="kept" type="number" min="0" value="6"></label>
-      </div>
-
-      <fieldset data-mode="wheel">
-        <legend>Minutes spent on each stage</legend>
-        <label class="stage"><i></i><span>Wedging</span><input data-stage="Wedging" type="number" min="0" value="12"><small>min</small></label>
-        <label class="stage"><i></i><span>Centering</span><input data-stage="Centering" type="number" min="0" value="22"><small>min</small></label>
-        <label class="stage"><i></i><span>Trimming</span><input data-stage="Trimming" type="number" min="0" value="25"><small>min</small></label>
-        <label class="stage"><i></i><span>Throwing</span><input data-stage="Throwing" type="number" min="0" value="64"><small>min</small></label>
-        <label class="stage"><i></i><span>Carving</span><input data-stage="Carving" type="number" min="0" value="0"><small>min</small></label>
-        <label class="stage"><i></i><span>Glazing</span><input data-stage="Glazing" type="number" min="0" value="11"><small>min</small></label>
-        <label class="stage"><i></i><span>Misc</span><input data-stage="Misc" type="number" min="0" value="0"><small>min</small></label>
-      </fieldset>
-
-      <fieldset data-mode="hand" hidden>
-        <legend>Minutes spent on each stage</legend>
-        <label class="stage"><i></i><span>Wedging</span><input data-stage="Wedging" type="number" min="0" value="10"><small>min</small></label>
-        <label class="stage"><i></i><span>Rolling/Pressing</span><input data-stage="Rolling/Pressing" type="number" min="0" value="20"><small>min</small></label>
-        <label class="stage"><i></i><span>Score and Slip</span><input data-stage="Score and Slip" type="number" min="0" value="35"><small>min</small></label>
-        <label class="stage"><i></i><span>Finishing</span><input data-stage="Finishing" type="number" min="0" value="25"><small>min</small></label>
-        <label class="stage"><i></i><span>Carving</span><input data-stage="Carving" type="number" min="0" value="15"><small>min</small></label>
-        <label class="stage"><i></i><span>Glazing</span><input data-stage="Glazing" type="number" min="0" value="10"><small>min</small></label>
-        <label class="stage"><i></i><span>Misc</span><input data-stage="Misc" type="number" min="0" value="0"><small>min</small></label>
-      </fieldset>
-
-      <label>Photo of the session (optional) <input id="photo" type="file" accept="image/*"></label>
-    </form>
+    <p class="meta">
+      Enjoying Claytime? <a href="https://ko-fi.com/claytime" target="_blank" rel="noopener">Buy me a coffee</a>. Claytime is free. Tips help keep it running.
+      &nbsp;·&nbsp; Built by <a class="credit" href="https://madebysanya.github.io/" target="_blank" rel="noopener">Sanya</a>
+    </p>
   </section>
 
   <section class="preview">
     <canvas id="card" width="1080" height="1350" aria-label="Shareable session card preview"></canvas>
-    <p class="caption">Preview · 1080 × 1350, sized for Instagram</p>
     <div class="actions">
       <button id="share">Share your Claytime</button>
       <button id="download">Download PNG</button>
     </div>
-
-    <aside class="shop">
-      <p>Enjoying Claytime?</p>
-      <div class="shop-links">
-        <a href="https://ko-fi.com/claytime" target="_blank" rel="noopener">Buy me a coffee</a>
-      </div>
-      <small>Claytime is free. Tips help keep it running.</small>
-    </aside>
-
   </section>
 </main>
-
-<footer class="credit">
-  Built by <a href="https://YOUR-SITE.com" target="_blank" rel="noopener">Sanya</a>
-</footer>
 
 <script>
   const W = 1080, H = 1350, TOP = 780, PAD = 64;
