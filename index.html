@@ -119,7 +119,6 @@
           <fieldset data-mode="wheel">
             <legend>Minutes spent on each stage</legend>
             <label class="stage"><i></i><span>Wedging</span><input data-stage="Wedging" type="number" min="0" value="12"><small>min</small></label>
-            <label class="stage"><i></i><span>Centering</span><input data-stage="Centering" type="number" min="0" value="22"><small>min</small></label>
             <label class="stage"><i></i><span>Throwing</span><input data-stage="Overall Throwing" type="number" min="0" value="64"><small>min</small></label>
             <label class="stage"><i></i><span>Trimming</span><input data-stage="Trimming" type="number" min="0" value="25"><small>min</small></label>
             <label class="stage"><i></i><span>Carving</span><input data-stage="Carving" type="number" min="0" value="0"><small>min</small></label>
@@ -132,7 +131,7 @@
             <label class="stage"><i></i><span>Wedging</span><input data-stage="Wedging" type="number" min="0" value="10"><small>min</small></label>
             <label class="stage"><i></i><span>Rolling/Pressing</span><input data-stage="Rolling/Pressing" type="number" min="0" value="20"><small>min</small></label>
             <label class="stage"><i></i><span>Score and Slip</span><input data-stage="Score and Slip" type="number" min="0" value="35"><small>min</small></label>
-            <label class="stage"><i></i><span>Finishing</span><input data-stage="Finishing" type="number" min="0" value="25"><small>min</small></label>
+            <label class="stage"><i></i><span>Assembling</span><input data-stage="Assembling" type="number" min="0" value="25"><small>min</small></label>
             <label class="stage"><i></i><span>Carving</span><input data-stage="Carving" type="number" min="0" value="15"><small>min</small></label>
             <label class="stage"><i></i><span>Glazing</span><input data-stage="Glazing" type="number" min="0" value="10"><small>min</small></label>
             <label class="stage"><i></i><span>Misc</span><input data-stage="Misc" type="number" min="0" value="0"><small>min</small></label>
@@ -164,7 +163,7 @@
   const STAGE_COLORS = { Wedging: "#C9A27E", Centering: "#8FB3A3", Throwing: "#5B8DD6",
                          Trimming: "#D9B44A", Carving: "#C26A4E", Glazing: "#E6E1D6",
                          "Rolling/Pressing": "#8FB3A3", "Score and Slip": "#5B8DD6",
-                         Finishing: "#D9B44A", Misc: "#8A8079" };
+                         Assembling: "#D9B44A", Misc: "#8A8079" };
 
   const $ = id => document.getElementById(id);
   const canvas = $("card"), ctx = canvas.getContext("2d");
@@ -187,7 +186,7 @@
       clay: $("clay").value, lbs: +$("lbs").value || 0, best: $("best").value || "–",
       made: +$("made").value || 0, kept: +$("kept").value || 0,
       stages, total: stages.reduce((a, s) => a + s.min, 0),
-      mode, focus: stages.find(s => s.name === (mode === "hand" ? "Score and Slip" : "Centering"))?.min || 0,
+      mode, focus: stages.find(s => s.name === (mode === "hand" ? "Assembling" : "Throwing"))?.min || 0,
     };
   }
 
@@ -256,7 +255,7 @@
     const hand = d.mode === "hand";
     const stats = [
       ["Time", duration(d.total)], [hand ? "Clay used" : "Clay thrown", `${d.lbs} lbs`], ["Pieces kept", `${d.kept} of ${d.made}`],
-      ["Survival", survival], [hand ? "Score & slip" : "Centering", duration(d.focus)], ["Best piece", d.best],
+      ["Survival", survival], [hand ? "Assembling" : "Throwing", duration(d.focus)], ["Best piece", d.best],
     ];
     stats.forEach(([label, value], i) => {
       const x = PAD + (i % 3) * colW, y = TOP + 210 + Math.floor(i / 3) * 132;
